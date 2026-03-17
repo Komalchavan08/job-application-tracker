@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Job Tracker Dashboard</title>
+    <style>
+
+        /* ===== GENERAL ===== */
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 160px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .welcome-text h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #2c3e50;
+        }
+
+        .welcome-text p {
+            margin: 3px 0 0;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s ease;
+            font-weight: 500;
+        }
+
+        .add-btn:hover {
+            background: #1e40af;
+            transform: scale(1.05);
+        }
+
+        /* ===== FLASH MESSAGE ===== */
+        .flash-message {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin: 20px 40px 0 40px;
+            font-weight: 500;
+            font-size: 15px;
+            animation: fadeOut 4s forwards;
+        }
+
+        @keyframes fadeOut {
+            0%   { opacity: 1; }
+            70%  { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* ===== DASHBOARD CARDS ===== */
+        .dashboard {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 20px 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            width: 170px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .card p {
+            font-size: 26px;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        /* ===== TABLE SECTION ===== */
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: linear-gradient(90deg, #2c3e50, #34495e);
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tbody tr:hover {
+            background-color: #e9f2ff;
+            transition: 0.3s ease;
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .edit-btn {
+            background-color: #198754;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-right: 5px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            background-color: #145c32;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background-color: #a71d2a;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .dashboard {
+                gap: 15px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <div class="nav-left">
+        <img src="/Images/logo.png" alt="Job Tracker Logo" class="logo">
+        <div class="welcome-text">
+            <h2>Welcome, Komal 👋</h2>
+            <p>Track and manage your job applications efficiently.</p>
+        </div>
+    </div>
+    <a href="/add" class="add-btn">+ Add Job</a>
+</div>
+
+<!-- ===== FLASH MESSAGE ===== -->
+<div th:if="${successMessage}" class="flash-message" th:text="${successMessage}"></div>
+
+<!-- ===== DASHBOARD CARDS ===== -->
+<div class="dashboard">
+    <div class="card">
+        <h3>Total Jobs</h3>
+        <p th:text="${totalJobs}"></p>
+    </div>
+    <div class="card">
+        <h3>Applied</h3>
+        <p th:text="${appliedCount}"></p>
+    </div>
+    <div class="card">
+        <h3>Interviews</h3>
+        <p th:text="${interviewCount}"></p>
+    </div>
+    <div class="card">
+        <h3>Offers</h3>
+        <p th:text="${offerCount}"></p>
+    </div>
+    <div class="card">
+        <h3>Rejected</h3>
+        <p th:text="${rejectedCount}"></p>
+    </div>
+</div>
+
+<!-- ===== TABLE ===== -->
+<div class="table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Applied Date</th>
+            <th>Notes</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="job : ${jobs}">
+            <td th:text="${job.companyName}"></td>
+            <td th:text="${job.role}"></td>
+            <td th:text="${job.location}"></td>
+            <td th:text="${job.status}"></td>
+            <td th:text="${job.appliedDate}"></td>
+            <td th:text="${job.notes}"></td>
+            <td>
+                <a th:href="@{/edit/{id}(id=${job.id})}" class="edit-btn">Edit</a>
+                <a th:href="@{/delete/{id}(id=${job.id})}" class="delete-btn">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="eng">
+<head>
+    <title>Add Job</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 40px;
+        }
+
+        .container {
+            width: 420px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .button-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;   /* makes both buttons same vertical alignment */
+    margin-top: 15px;
+}
+
+/* Common button style */
+.save-btn,
+.back-btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* Save button */
+.save-btn {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+}
+
+.save-btn:hover {
+    background-color: #084298;
+    transform: translateY(-2px);
+}
+
+/* Back button */
+.back-btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+}
+
+.back-btn:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2 th:text="${job.id} == null ? 'Add New Job' : 'Edit Job'"></h2>
+
+    <!-- IMPORTANT: DO NOT CHANGE THIS -->
+    <form th:action="@{/saveJob}" th:object="${job}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="form-group">
+            <label>Company</label>
+            <input type="text" th:field="*{companyName}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Role</label>
+            <input type="text" th:field="*{role}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text" th:field="*{location}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <select th:field="*{status}" required>
+                <option value="Wishlist">Wishlist</option>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Applied Date</label>
+            <input type="date" name="appliedDate"
+                   th:value="${job.appliedDate}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Notes</label>
+            <textarea th:field="*{notes}" rows="3"></textarea>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="save-btn">Save Job</button>
+
+            <a href="/" class="back-btn">← Back</a>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
